@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Manage Reservations</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/">⚡ EV Booking System</a>
+        <a href="/" class="btn" style="padding: 0.5rem 1rem; background: rgba(255,255,255,0.1);">Back to Home</a>
+    </nav>
+    <div class="container">
+        <h2>All Reservations</h2>
+        
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Charger</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Total Price</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            <tr th:each="res : ${reservations}">
+                <td th:text="${res.id}"></td>
+                <td th:text="${res.user.username}"></td>
+                <td th:text="${res.charger.name}"></td>
+                <td th:text="${#temporals.format(res.startTime, 'MMM dd, HH:mm')}"></td>
+                <td th:text="${#temporals.format(res.endTime, 'MMM dd, HH:mm')}"></td>
+                <td th:text="${'$' + res.totalPrice}"></td>
+                <td>
+                    <span th:text="${res.status}" th:style="${res.status.name() == 'CONFIRMED' ? 'color: #10b981; font-weight: bold;' : (res.status.name() == 'CANCELLED' ? 'color: #ef4444; font-weight: bold;' : 'color: #f59e0b; font-weight: bold;')}"></span>
+                </td>
+                <td>
+                    <form th:action="@{/admin/reservations/{id}/status(id=${res.id})}" method="post" class="inline" style="gap: 0.5rem;">
+                        <select name="status" style="padding: 0.4rem; font-size: 0.9rem;">
+                            <option value="PENDING" th:selected="${res.status.name() == 'PENDING'}">PENDING</option>
+                            <option value="CONFIRMED" th:selected="${res.status.name() == 'CONFIRMED'}">CONFIRMED</option>
+                            <option value="CANCELLED" th:selected="${res.status.name() == 'CANCELLED'}">CANCELLED</option>
+                        </select>
+                        <button type="submit" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">Update</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

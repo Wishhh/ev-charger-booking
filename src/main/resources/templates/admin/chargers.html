@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Manage Chargers</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/">⚡ EV Booking System</a>
+        <a href="/" class="btn" style="padding: 0.5rem 1rem; background: rgba(255,255,255,0.1);">Back to Home</a>
+    </nav>
+    <div class="container">
+        <h2>Manage Chargers</h2>
+        
+        <form th:action="@{/admin/chargers}" method="post" class="inline" style="gap: 1rem; margin: 1.5rem 0;">
+            <input type="text" name="name" placeholder="Charger Name" required style="flex: 1;">
+            <input type="number" step="0.01" name="pricePerHour" placeholder="Price/Hr" required style="width: 120px;">
+            <select name="station.id" required style="flex: 1;">
+                <option value="">Select Station</option>
+                <option th:each="station : ${stations}" th:value="${station.id}" th:text="${station.name}"></option>
+            </select>
+            <button type="submit">Add Charger</button>
+        </form>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Price/Hr</th>
+                <th>Station</th>
+                <th>Action</th>
+            </tr>
+            <tr th:each="charger : ${chargers}">
+                <td th:text="${charger.id}"></td>
+                <td th:text="${charger.name}"></td>
+                <td th:text="${'$' + charger.pricePerHour}"></td>
+                <td th:text="${charger.station.name}"></td>
+                <td>
+                    <form th:action="@{/admin/chargers/delete/{id}(id=${charger.id})}" method="post" style="margin:0;">
+                        <button type="submit" class="btn-danger" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Chargers</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/">⚡ EV Booking System</a>
+        <a href="/customer/stations" class="btn" style="padding: 0.5rem 1rem; background: rgba(255,255,255,0.1);">Back to Stations</a>
+    </nav>
+    <div class="container">
+        <h2>Chargers at <span th:text="${station.name}"></span></h2>
+        
+        <table>
+            <tr>
+                <th>Charger Name</th>
+                <th>Price per Hour</th>
+                <th>Action</th>
+            </tr>
+            <tr th:each="charger : ${chargers}">
+                <td th:text="${charger.name}"></td>
+                <td th:text="${'$' + charger.pricePerHour}"></td>
+                <td>
+                    <a th:href="@{/customer/chargers/{id}/book(id=${charger.id})}" class="btn" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">Book</a>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

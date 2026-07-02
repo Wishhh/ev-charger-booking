@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book Charger</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/">⚡ EV Booking System</a>
+        <a th:href="@{/customer/stations/{id}/chargers(id=${charger.station.id})}" class="btn" style="padding: 0.5rem 1rem; background: rgba(255,255,255,0.1);">Back to Chargers</a>
+    </nav>
+    <div class="container auth-box">
+        <h2>Book Charger</h2>
+        <h3 th:text="${charger.name}" style="color: #cbd5e1;"></h3>
+        <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">Price per hour: <strong th:text="${'$' + charger.pricePerHour}" style="color: var(--primary-color);"></strong></p>
+
+        <form th:action="@{/customer/reservations}" th:object="${reservation}" method="post">
+            <input type="hidden" th:field="*{charger.id}">
+            
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <label>Start Time:</label>
+                <input type="datetime-local" th:field="*{startTime}" required>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem;">
+                <label>End Time:</label>
+                <input type="datetime-local" th:field="*{endTime}" required>
+            </div>
+            
+            <button type="submit" style="margin-top: 1.5rem; width: 100%;">Confirm Booking</button>
+        </form>
+    </div>
+</body>
+</html>

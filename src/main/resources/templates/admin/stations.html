@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Manage Stations</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/">⚡ EV Booking System</a>
+        <a href="/" class="btn" style="padding: 0.5rem 1rem; background: rgba(255,255,255,0.1);">Back to Home</a>
+    </nav>
+    <div class="container">
+        <h2>Manage Stations</h2>
+        
+        <form th:action="@{/admin/stations}" method="post" class="inline" style="gap: 1rem; margin: 1.5rem 0;">
+            <input type="text" name="name" placeholder="Station Name" required style="flex:1;">
+            <input type="text" name="location" placeholder="Location" required style="flex:2;">
+            <button type="submit">Add Station</button>
+        </form>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Location</th>
+                <th>Action</th>
+            </tr>
+            <tr th:each="station : ${stations}">
+                <td th:text="${station.id}"></td>
+                <td th:text="${station.name}"></td>
+                <td th:text="${station.location}"></td>
+                <td>
+                    <form th:action="@{/admin/stations/delete/{id}(id=${station.id})}" method="post" style="margin:0;">
+                        <button type="submit" class="btn-danger" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

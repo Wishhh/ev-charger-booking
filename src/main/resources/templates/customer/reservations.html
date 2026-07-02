@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Reservations</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/">⚡ EV Booking System</a>
+        <a href="/" class="btn" style="padding: 0.5rem 1rem; background: rgba(255,255,255,0.1);">Back to Home</a>
+    </nav>
+    <div class="container">
+        <h2>My Reservations</h2>
+        
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Station</th>
+                <th>Charger</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Total Price</th>
+                <th>Status</th>
+            </tr>
+            <tr th:each="res : ${reservations}">
+                <td th:text="${res.id}"></td>
+                <td th:text="${res.charger.station.name}"></td>
+                <td th:text="${res.charger.name}"></td>
+                <td th:text="${#temporals.format(res.startTime, 'MMM dd, HH:mm')}"></td>
+                <td th:text="${#temporals.format(res.endTime, 'MMM dd, HH:mm')}"></td>
+                <td th:text="${'$' + res.totalPrice}"></td>
+                <td>
+                    <span th:text="${res.status}" th:style="${res.status.name() == 'CONFIRMED' ? 'color: #10b981; font-weight: bold;' : (res.status.name() == 'CANCELLED' ? 'color: #ef4444; font-weight: bold;' : 'color: #f59e0b; font-weight: bold;')}"></span>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>
